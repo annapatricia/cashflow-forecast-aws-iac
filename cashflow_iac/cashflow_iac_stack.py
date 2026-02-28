@@ -55,3 +55,27 @@ class CashflowIacStack(Stack):
                 ),
             ),
         )
+        # Glue Crawler para catalogar os CSVs em raw/
+        glue.CfnCrawler(
+            self, "CashflowCrawler",
+            name="cashflow_raw_crawler",
+            role=glue_role.role_arn,
+            database_name="cashflow_db",
+            targets=glue.CfnCrawler.TargetsProperty(
+                s3_targets=[
+                    glue.CfnCrawler.S3TargetProperty(
+                        path=f"s3://{bucket.bucket_name}/raw/transactions/"
+                    ),
+                    glue.CfnCrawler.S3TargetProperty(
+                        path=f"s3://{bucket.bucket_name}/raw/settlement_rules/"
+                    ),
+                ]
+            ),
+            schema_change_policy=glue.CfnCrawler.SchemaChangePolicyProperty(
+                update_behavior="UPDATE_IN_DATABASE",
+                delete_behavior="DEPRECATE_IN_DATABASE"
+            ),
+            recrawl_policy=glue.CfnCrawler.RecrawlPolicyProperty(
+                recrawl_behavior="CRAWL_EVERYTHING"
+            ),
+        )

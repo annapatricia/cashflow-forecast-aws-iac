@@ -1,0 +1,5 @@
+product,settlement_lag_days
+card_credit,30
+card_debit,1
+loan,0
+investment,2
