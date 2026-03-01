@@ -1,0 +1,7 @@
+{
+    "Arguments":  {
+                      "--output_s3":  "s3://cashflowiacstack-cashflowbucket2861d594-hnjt4htqebfz/outputs/forecast_glue/forecast_cashflow_daily.csv",
+                      "--input_s3":  "s3://cashflowiacstack-cashflowbucket2861d594-hnjt4htqebfz/inputs/cashflow_daily/cashflow_daily.csv"
+                  },
+    "JobName":  "cashflow_forecast_python_shell"
+}

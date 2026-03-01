@@ -1,0 +1,15 @@
+{
+  "Name": "cashflow_forecast_python_shell",
+  "Role": "arn:aws:iam::031244176047:role/SageMakerCashflowRole",
+  "GlueVersion": "4.0",
+  "Command": {
+    "Name": "pythonshell",
+    "PythonVersion": "3.9",
+    "ScriptLocation": "s3://cashflowiacstack-cashflowbucket2861d594-hnjt4htqebfz/code/forecast_glue.py"
+  },
+  "DefaultArguments": {
+    "--job-language": "python",
+    "--additional-python-modules": "pandas==2.2.2,numpy==1.26.4"
+  },
+  "MaxCapacity": 1.0
+}

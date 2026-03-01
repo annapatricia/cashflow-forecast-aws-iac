@@ -1,58 +1,17 @@
 
-# Welcome to your CDK Python project!
+# Cashflow Forecast on AWS (IaC + Glue + Athena + Baseline Forecast)
 
-This is a blank project for CDK development with Python.
+## Objetivo
+Pipeline end-to-end para projeção de fluxo de caixa diário, com visão analítica preparada para finanças/liquidez.
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+## Arquitetura
+- **IaC (AWS CDK em Python)**: S3 + IAM Role (Glue) + Glue Data Catalog (cashflow_db) + Athena WorkGroup (cashflow_wg) + Glue Crawler
+- **S3**: `raw/` (CSV) → `outputs/` (resultados)
+- **Glue Crawler**: cataloga `raw/transactions` e `raw/settlement_rules` no **cashflow_db**
+- **Athena**: CTAS cria `cashflow_daily` (Parquet) com inflow/outflow/net por dia
+- **Forecast (baseline)**: sazonalidade semanal (média por dia da semana) + saldo projetado
 
-This project is set up like a standard Python project.  The initialization
-process also creates a virtualenv within this project, stored under the `.venv`
-directory.  To create the virtualenv it assumes that there is a `python3`
-(or `python` for Windows) executable in your path with access to the `venv`
-package. If for any reason the automatic creation of the virtualenv fails,
-you can create the virtualenv manually.
-
-To manually create a virtualenv on MacOS and Linux:
-
-```
-$ python -m venv .venv
-```
-
-After the init process completes and the virtualenv is created, you can use the following
-step to activate your virtualenv.
-
-```
-$ source .venv/bin/activate
-```
-
-If you are a Windows platform, you would activate the virtualenv like this:
-
-```
-% .venv\Scripts\activate.bat
-```
-
-Once the virtualenv is activated, you can install the required dependencies.
-
-```
-$ pip install -r requirements.txt
-```
-
-At this point you can now synthesize the CloudFormation template for this code.
-
-```
-$ cdk synth
-```
-
-To add additional dependencies, for example other CDK libraries, just add
-them to your `requirements.txt` file and rerun the `python -m pip install -r requirements.txt`
-command.
-
-## Useful commands
-
- * `cdk ls`          list all stacks in the app
- * `cdk synth`       emits the synthesized CloudFormation template
- * `cdk deploy`      deploy this stack to your default AWS account/region
- * `cdk diff`        compare deployed stack with current state
- * `cdk docs`        open CDK documentation
-
-Enjoy!
+## Como rodar local
+### 1) Gerar dados sintéticos
+```bash
+python src/generate_data.py
